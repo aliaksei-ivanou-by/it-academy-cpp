@@ -1,59 +1,33 @@
-# C++ IT-Academy Course 2018
+# IT Academy C++ Exercises
 
-Учебные задания и C++-код курса IT Academy 2018 года. Ниже сохранены задания по датам занятий.
+This archive follows the 2018 IT Academy C++ course from basic console programs to templates and file processing. The dates below follow the original assignment list. Links open the source files available for each session.
 
-Исходники находятся в корне репозитория. Собирать нужно выбранное задание отдельно, с его вспомогательными файлами: общего проекта сборки здесь нет. Список заданий не подтверждает наличие реализации для каждого из них.
+## Exercises
 
-01 2018.03.05
-a. Написать программу, выводящую следующее: 123 Our Firs Programm. b. Написать программу, выводящую 10 первых чисел Фибоначчи. c. Собрать программу выводящую четные, нечетные или делящиеся на 7 числа по порядку до заданного пользователем числа.
+| Session | Date | Assignment |
+| --- | --- | --- |
+| [01](01_2018.03.05/) | 2018-03-05 | Print a fixed message and the first ten Fibonacci numbers. List even numbers, odd numbers or multiples of seven up to a user-supplied limit. |
+| [02](02_2018.03.07/) | 2018-03-07 | Find primes up to N and write an array sorting function. |
+| [03](03_2018.03.12/) | 2018-03-12 | Move the sorting function into a separate file and build the program. |
+| [04](04_2018.03.14/) | 2018-03-14 | Add a copy constructor to `Array`. |
+| [05](05_2018.03.16/) | 2018-03-16 | Implement copy assignment for `Array`. |
+| [06](06_2018.03.19/) | 2018-03-19 | Make a shared `x2` function accept a `Square` or `Rect` and return twice its area. |
+| [08](08_2018.03.23/) | 2018-03-23 | Give a stack a copy constructor and copy assignment operator. |
+| [09](09_2018.03.26/) | 2018-03-26 | Rewrite the C++98 stack as a C++17 class template. |
+| [11](11_2018.03.30/) | 2018-03-30 | Generate a text file of four-digit numbers and sort it in place without copying the file or loading it all into memory. The exercise assumes a file as large as 4 TB. |
+| 14 | 2018-04-06 | Design a console library application with persistent records for books, readers, loans and returns. Only the assignment description is available. |
 
-02 2018.03.07
-a. Простые числа до N. b. Написать функцию, по сортировке массива.
+The original schedule also lists sessions 07 (March 21), 10 (March 28), 12 (April 2), 13 (April 4) and 15 (April 9) without assignment descriptions or source files.
 
-03 2018.03.12
-Вынести функцию по сортировке массива в отдельный файл (скомпилировать это дело и собрать в исполняемый).
+## Building an exercise
 
-04 2018.03.14
-Добавить в класс Array конструктор копирования.
+Each program has its own entry point. Choose one exercise and compile it separately. For example, from the repository root with a C++ compiler available as `g++`:
 
-05 2018.03.16
-Добавить в класс Array перегрузку оператора=.
+```sh
+g++ -std=c++17 01_2018.03.05/a.cpp -o first-program
+./first-program
+```
 
-06 2018.03.19
-Есть класс
-class Square{
-public:
-    int a;
-    int change_area() {return aan;}
-};
-Есть класс
-class Rect{
-public:
-    int a;
-    int b;
-    int change_ area(int n) {return abn;}
-};
-Есть как-то написанная функция int x2(...) {... }
-Дописать программу так, чтобы функция x2 могла принимать как объекты типа Rect, так и Square и возвращать их удвоенную площадь.
+Some exercises use platform-specific headers or compiler extensions. Sessions 03 and 11 include helper `.cpp` files directly, so compiling those helpers separately can cause duplicate definitions.
 
-07 2018.03.21
-
-08 2018.03.23
-Добавить в стек конструктор копирования и оператор=.
-
-09 2018.03.26
-Изменить стиль стека с С++98 до С++17, и создать его как шаблон.
-
-10 2018.03.28
-
-11 2018.03.30
-Создать текстовый файл, заполнить его четырехзначными числами и отсортировать, не используя копию файла и не занося его в оперативную память (как будто файл 4Тб).
-
-12 2018.04.02
-
-13 2018.04.04
-
-14 2018.04.06
-Написать библиотеку (книжную). Через консольный интерфейс можно добавлять/удалять читателей и книги. Читатели могут брать книги и возвращать их. Информация сохраняется в файл/файлы. Можно просмотреть какие книги/читатели есть. (Остальное, по усмотрению).
-
-15 2018.04.09
+For session 11, build the generator and sorter as separate executables. Use a disposable working directory and a small sample. The generator overwrites `array.txt` in the working directory.
