@@ -1,16 +1,17 @@
-void bubble_sort(int* array, int n_array)
+#include "bubble_sort.h"
+
+#include <utility>
+
+void bubble_sort(std::vector<int>& values)
 {
-	int temp=0;
-	for(int i=0; i<=n_array-1; i++)
-	{
-		for(int j=0; j<=n_array-i-1; j++)
-		{
-			if(array[j]>array[j+1])
-			{
-				temp=array[j];
-				array[j]=array[j+1];
-				array[j+1]=temp;
-			}
-		}
-	}
+    for (auto end = values.size(); end > 1; --end) {
+        bool changed = false;
+        for (std::size_t i = 1; i < end; ++i) {
+            if (values[i - 1] > values[i]) {
+                std::swap(values[i - 1], values[i]);
+                changed = true;
+            }
+        }
+        if (!changed) break;
+    }
 }

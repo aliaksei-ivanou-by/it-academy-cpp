@@ -1,32 +1,31 @@
-#include <iostream>
-#include <stdlib.h>
-#include <conio.h>
-#include "bubble_sort.cpp"
+#include "../input.h"
 
-void bubble_sort(int* array, int n_array); 
+#include "bubble_sort.h"
+
+#include <iostream>
+#include <random>
+
+void print(const std::vector<int>& values)
+{
+    for (int value : values) std::cout << ' ' << value;
+    std::cout << '\n';
+}
 
 int main()
 {
-	int n_array;
-	std::cout<<"Size_array: ";
-	std::cin>>n_array;
-	int array[n_array];
-	for(int i=0; i<=n_array; i++)
-	{
-		array[i]=rand()%1000;
-	}
-	std::cout<<"Unsorted array"<<std::endl;
-	for(int i=0; i<=n_array; i++)
-	{
-		std::cout<<array[i]<<" ";
-	}
-	bubble_sort(array,n_array);
-	std::cout<<""<<std::endl;
-	std::cout<<"Sorted array"<<std::endl;
-	for(int i=0; i<=n_array; i++)
-	{
-		std::cout<<array[i]<<" ";
-	}
-	getch();
-    return 0;
+    int size;
+    if (!read_integer(size) || size < 0 || size > 10000) {
+        std::cerr << "Enter an array size from 0 to 10000.\n";
+        return 1;
+    }
+    std::vector<int> values(size);
+    std::mt19937 engine(2018);
+    std::uniform_int_distribution<int> sample(0, 999);
+    for (int& value : values) value = sample(engine);
+
+    std::cout << "Unsorted:";
+    print(values);
+    bubble_sort(values);
+    std::cout << "Sorted:";
+    print(values);
 }

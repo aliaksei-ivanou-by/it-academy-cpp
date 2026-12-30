@@ -1,25 +1,23 @@
+#include "../input.h"
+
 #include <iostream>
+
+bool is_prime(int value)
+{
+    for (int divisor = 2; divisor <= value / divisor; ++divisor) {
+        if (value % divisor == 0) return false;
+    }
+    return value >= 2;
+}
+
 int main()
 {
-	int N;
-	std::cout<<"Enter N: ";
-	std::cin>>N;
-	bool key;
-	for(int i=1; i<=N; i++)
-	{
-		key=true;
-		for(int j=2; j<i; j++)
-		{
-			if(i%j==0)
-			{
-				key=false;
-				break;
-			}
-		}
-		if(key)
-		{
-			std::cout<<i<<" ";
-		}
-	}
-return 0;
+    int limit;
+    if (!read_integer(limit) || limit < 0) {
+        std::cerr << "Enter a non-negative integer.\n";
+        return 1;
+    }
+    for (int i = 1; i < limit; ++i) {
+        if (is_prime(i + 1)) std::cout << i + 1 << '\n';
+    }
 }
