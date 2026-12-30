@@ -1,0 +1,31 @@
+name: Build and test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exercises:
+    name: ${{ matrix.compiler }} / ${{ matrix.config }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2022, compiler: MSVC, config: Debug, options: '-A x64'}
+          - {os: windows-2022, compiler: MSVC, config: Release, options: '-A x64'}
+          - {os: ubuntu-24.04, compiler: GCC, config: Release, options: '-DCMAKE_CXX_COMPILER=g++'}
+          - {os: ubuntu-24.04, compiler: Clang, config: Debug, options: '-DCMAKE_CXX_COMPILER=clang++ -DENABLE_SANITIZERS=ON'}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DCMAKE_COMPILE_WARNING_AS_ERROR=ON ${{ matrix.options }}
+      - run: cmake --build build --config ${{ matrix.config }} --parallel 2
+      - run: ctest --test-dir build -C ${{ matrix.config }} --parallel 2 --output-on-failure --no-tests=error

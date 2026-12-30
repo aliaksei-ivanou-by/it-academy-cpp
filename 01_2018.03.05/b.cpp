@@ -2,19 +2,12 @@
 
 int main()
 {
-    int key=8;
-    int a_n2=0;
-    int a_n1=1;
-    int a_n;
-    std::cout<<a_n2<<std::endl;
-    std::cout<<a_n1<<std::endl;
-    while(key)
-    {
-        a_n=a_n2+a_n1;
-        std::cout<<a_n<<std::endl;
-        a_n2=a_n1;
-        a_n1=a_n;
-        key--;
+    int current = 0;
+    int next = 1;
+    for (int i = 0; i < 10; ++i) {
+        std::cout << current << '\n';
+        const int sum = current + next;
+        current = next;
+        next = sum;
     }
-    return 0;
 }

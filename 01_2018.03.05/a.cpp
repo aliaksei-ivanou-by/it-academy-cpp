@@ -2,7 +2,5 @@
 
 int main()
 {
-std::cout << "123 Our Firs" << std::endl;
-std::cout << "Programm" << std::endl;
-return 0;
+    std::cout << "123 Our First\nProgram\n";
 }
