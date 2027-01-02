@@ -44,6 +44,20 @@ Use an empty working directory. Run `generate_file` and enter a count such as
 `10`. It creates `array.txt` in the current directory and refuses to replace an
 existing file. Then run `sort_file` in the same directory.
 
+With a single-configuration Linux build, run both binaries from a new temporary directory.
+
+```sh
+repo_dir=$PWD
+work_dir=$(mktemp -d)
+(
+  cd "$work_dir" || exit 1
+  printf '10\n' | "$repo_dir/build/generate_file" &&
+    "$repo_dir/build/sort_file"
+)
+```
+
+The generated and sorted data are in `$work_dir/array.txt`.
+
 ```text
 Before    9000 0007 0000 0007
 After     0000 0007 0007 9000
